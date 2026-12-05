@@ -55,7 +55,7 @@
 
 ## GitHub Actions でのビルド手順
 
-このプロジェクトは CMake + JUCE（FetchContent で JUCE 7.0.12 を取得）で構成されている。
+このプロジェクトは CMake + JUCE（FetchContent で JUCE 8.0.15 を取得）で構成されている。
 手元の Mac に開発環境がなくても、GitHub Actions（macos-latest）でビルドできる。
 
 1. このフォルダの中身を GitHub リポジトリに push する
@@ -87,7 +87,7 @@ auval -v aumu Brs1 MoAu
 
 ## 既知の制限（v0.1.0）
 
-- このソースは Linux 環境で作成され、JUCE 7.0.12 の実ヘッダに対する構文チェックまでは実施済み。
+- このソースは Linux 環境で作成され、JUCE 7.0.12 の実ヘッダに対する構文チェックまでは実施済み（その後 JUCE 8.0.15 へ更新。理由は下記）。
   ただしフルビルド（リンクまで）の確認は GitHub Actions（macOS）で行う前提で、
   AU の検証（auval）と Logic での実機確認は、自分の Mac で行う必要がある
 - MIDI のタイミング精度はオーディオブロック単位（サンプル単位ではない）
@@ -106,3 +106,7 @@ auval -v aumu Brs1 MoAu
 ## バージョン
 
 - v0.1.0: 初版。金管4本、Sustain / Stab、パート自動割り当て、物理モデリング音源
+
+## ビルド修正メモ (2026-12-05)
+
+- GitHub Actions Run 1 は Configure で失敗。原因は JUCE 7.0.12 の juceaide が macOS 26 SDK (Xcode 26.6) で削除された CGWindowListCreateImage を使うため。JUCE を 8.0.15 に更新し、C++ 標準を 20 に上げて対応した。
