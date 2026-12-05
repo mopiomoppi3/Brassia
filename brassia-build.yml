@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure (CMake + JUCE via FetchContent)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: List artefacts
+        run: find build -maxdepth 5 \( -name "*.component" -o -name "*.vst3" -o -name "*.app" \) -print
+
+      - name: Upload AU / VST3 / Standalone
+        uses: actions/upload-artifact@v4
+        with:
+          name: Brassia-macOS-v0.1.0
+          path: |
+            build/Brassia_artefacts/Release/AU/*.component
+            build/Brassia_artefacts/Release/VST3/*.vst3
+            build/Brassia_artefacts/Release/Standalone/*.app
+          if-no-files-found: error
